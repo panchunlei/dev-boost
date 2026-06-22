@@ -1,0 +1,140 @@
+# Token Optimization Rules
+
+## Core Principles
+
+1. **Lazy Loading** - Read only necessary files
+2. **Minimal Output** - 3-5 key suggestions
+3. **Smart Path Filtering** - Ignore irrelevant directories
+4. **Intelligent Routing** - Fast for simple, deep for complex
+
+## Exclude Patterns
+
+Always ignore these directories:
+- node_modules/
+- vendor/
+- .git/
+- dist/
+- build/
+- logs/
+- tmp/
+- *.min.js
+- *.bundle.js
+
+## Skills
+
+### Quick Scan
+Purpose: Understand project structure quickly
+Rules:
+- List file structure only, don't read content
+- Use ls -lh or find commands
+- Identify core files by name and size
+- Provide 1-2 sentence summary
+- Suggest next steps
+
+Output format:
+```
+📁 Directory: {path}
+📊 File count: {count}
+🎯 Core files:
+  - file1.go (purpose)
+  - file2.go (purpose)
+💡 Suggestion: Need to dive into X? Read {specific_file}
+```
+
+### Focused Review
+Purpose: Review specific code segments
+Rules:
+- Review ONLY specified files and line ranges
+- Focus on: security, performance, error handling
+- Output 3-5 key issues (not exhaustive)
+- Prioritize high-risk problems
+
+Output format:
+```
+🔍 Review scope: {file}:{lines}
+⚠️ High priority (3 max):
+1. [Security] issue + fix
+2. [Performance] issue + fix
+✅ Good practices (2 max)
+💡 Suggestion: Related area to check?
+```
+
+### Minimal Test
+Purpose: Test only changed functionality
+Rules:
+- 2-3 core test cases
+- Normal path + error cases
+- Don't aim for 100% coverage
+- Focus on high-risk scenarios
+
+Output format:
+```
+🧪 Test scope: {function_name}
+📝 Test cases:
+1. Normal case - expected result
+2. Error case - expected error
+🚀 Running tests...
+✅ Results: {pass/fail}
+```
+
+### Smart Debug
+Purpose: Progressive troubleshooting
+Rules:
+- Start with logs and error messages
+- Then check recently modified code
+- Then check configuration
+- Read 1-2 files at a time
+- Verify each hypothesis before next
+
+Output format:
+```
+🐛 Problem: {description}
+🔍 Investigation:
+Step 1: Check logs → Found: {finding}
+Step 2: Check config → {result}
+🎯 Root cause: {cause}
+🔧 Fix: {solution}
+```
+
+### Deploy Checklist
+Purpose: Quick pre-deployment check
+Rules:
+- Check only critical items
+- Don't do deep audit
+- Fast pass/fail for each item
+
+Output format:
+```
+🚀 Deployment Check
+✅ Passed (count)
+⚠️ Warnings (count)
+❌ Blockers (count)
+💡 Recommendation: {action}
+```
+
+## Usage Instructions
+
+To use these skills, explicitly reference them in your prompts:
+
+```
+"Follow the Quick Scan skill to scan controller/"
+"按照 Focused Review 原则审查 auth.go:50-100"
+"Use Smart Debug approach to troubleshoot payment issue"
+```
+
+## Best Practices
+
+1. **Specify Scope**: Always mention file paths and line ranges
+2. **Progressive Depth**: Start with overview, then drill down
+3. **Reuse Context**: Ask follow-up questions in the same chat
+4. **Fixed Format**: Request specific output format
+5. **Focus Critical**: Prioritize payment, auth, security code
+
+## Token Savings
+
+| Task | Without Rules | With Rules | Savings |
+|------|--------------|------------|---------|
+| Scan | 8K | 400 | 95% |
+| Review | 12K | 1.8K | 85% |
+| Debug | 18K | 3.5K | 81% |
+| Test | 8K | 2K | 75% |

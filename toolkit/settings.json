@@ -1,0 +1,48 @@
+{
+  "description": "Airfan-API 开发配置 - 优化 Token 使用",
+  "version": "1.0.0",
+
+  "// 文件过滤规则": "避免读取不必要的文件",
+  "exclude_patterns": [
+    "**/node_modules/**",
+    "**/vendor/**",
+    "**/.git/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/*.min.js",
+    "**/*.bundle.js",
+    "**/logs/**",
+    "**/*.log",
+    "**/tmp/**",
+    "**/.DS_Store"
+  ],
+
+  "// 大文件限制": "超过此大小的文件需要明确指定 offset/limit",
+  "large_file_threshold_kb": 100,
+
+  "// 推荐的工作流程": "分步骤处理，避免一次加载过多上下文",
+  "recommended_workflow": {
+    "understand": "先用 /quick-scan 了解结构",
+    "review": "用 /focused-review 审查具体文件",
+    "debug": "用 /smart-debug 渐进式排查",
+    "test": "用 /minimal-test 只测试变更部分",
+    "deploy": "用 /deploy-checklist 快速验证"
+  },
+
+  "// 提问技巧": "精确提问节省 Token",
+  "prompt_tips": [
+    "指定具体文件路径，不要让 AI 猜测",
+    "使用行号范围：'Read file.go:100-200'",
+    "分步骤执行：先概览，再深入",
+    "明确说明只需要修改，不需要解释",
+    "复杂任务使用 Agent(Explore) 而不是全文读取"
+  ],
+
+  "// 常用命令": "高效命令组合",
+  "efficient_commands": {
+    "快速定位": "grep -rn 'keyword' --include='*.go' | head -20",
+    "文件列表": "find . -name '*.go' -not -path '*/vendor/*' | head -30",
+    "文件统计": "ls -lh {dir} | head -20",
+    "结构预览": "tree -L 2 -I 'node_modules|vendor'"
+  }
+}
